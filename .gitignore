@@ -1,0 +1,45 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+
+# ── Variables de entorno (NUNCA subir) ──
+.env
+.env.*
+*.env
+
+# ── Docker ──
+# (docker-compose.yml SÍ se sube, solo ignoramos overrides locales)
+docker-compose.override.yml
+
+# ── Redis ──
+dump.rdb
+*.rdb
+
+# ── Sistema operativo (Windows) ──
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── macOS (por si acaso) ──
+.DS_Store
+.AppleDouble
+
+# ── IDEs ──
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── Logs ──
+*.log
+logs/

@@ -1,0 +1,32 @@
+services:
+  # 1. Base de Datos
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  # 2. Tu API en Python
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+
+  # 3. Tu Servidor Web (Frontend)
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+  # 4. Interfaz Gráfica para Redis
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    environment:
+      - REDIS_HOSTS=MiBaseLocal:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
